@@ -1,0 +1,76 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+// Encryption (Depth = 3)
+string encrypt(string text) {
+    string r1 = "", r2 = "", r3 = "";
+    int row = 0, direction = 1;
+
+    for (char ch : text) {
+        if (row == 0)       r1 += ch;
+        else if (row == 1)  r2 += ch;
+        else                r3 += ch;
+
+        if (row == 0)       direction = 1;
+        else if (row == 2)  direction = -1;
+        row += direction;
+    }
+
+    return r1 + r2 + r3;
+}
+
+// Decryption (Depth = 3)
+string decrypt(string cipher) {
+    int n = cipher.length();
+    vector<int> pattern(n);
+    int row = 0, direction = 1;
+
+    // mark zigzag pattern
+    for (int i = 0; i < n; i++) {
+        pattern[i] = row;
+        if (row == 0)       direction = 1;
+        else if (row == 2)  direction = -1;
+        row += direction;
+    }
+
+    // count letters in each row
+    int r1 = 0, r2 = 0, r3 = 0;
+    for (int p : pattern) {
+        if (p == 0)      r1++;
+        else if (p == 1) r2++;
+        else             r3++;
+    }
+
+    string row1 = cipher.substr(0, r1);
+    string row2 = cipher.substr(r1, r2);
+    string row3 = cipher.substr(r1 + r2);
+
+    int i = 0, j = 0, k = 0;
+    string result = "";
+
+    for (int p : pattern) {
+        if (p == 0)      result += row1[i++];
+        else if (p == 1) result += row2[j++];
+        else             result += row3[k++];
+    }
+
+    return result;
+}
+
+// Main
+int main() {
+    string text;
+
+    cout << "Enter text: ";
+    cin >> text;
+
+    string cipher = encrypt(text);
+    string plain  = decrypt(cipher);
+
+    cout << "Cipher Text    : " << cipher << "\n";
+    cout << "Decrypted Text : " << plain  << "\n";
+
+    return 0;
+}

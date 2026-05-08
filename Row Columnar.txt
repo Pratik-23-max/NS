@@ -1,0 +1,66 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <cmath>
+using namespace std;
+
+// Encryption
+string encrypt(string text, vector<int> key) {
+    int cols = key.size();
+    int rows = ceil((double)text.length() / cols);
+
+    // fill matrix row-wise
+    vector<vector<char>> matrix(rows, vector<char>(cols));
+    int k = 0;
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            if (k < text.length())
+                matrix[i][j] = text[k++];
+            else
+                matrix[i][j] = '_';   // padding
+        }
+    }
+
+    // read columns based on key order
+    string result = "";
+    for (int num = 1; num <= cols; num++) {
+        for (int j = 0; j < cols; j++) {
+            if (key[j] == num) {
+                for (int i = 0; i < rows; i++)
+                    result += matrix[i][j];
+            }
+        }
+    }
+
+    return result;
+}
+
+// Main
+int main() {
+    string text;
+    int n, val;
+    vector<int> key;
+
+    cout << "Enter text (no spaces): ";
+    cin >> text;
+
+    cout << "Enter number of keys: ";
+    cin >> n;
+
+    cout << "Enter key (e.g. 3 1 2): ";
+    for (int i = 0; i < n; i++) {
+        cin >> val;
+        key.push_back(val);
+    }
+
+    string cipher = encrypt(text, key);
+    cout << "Cipher Text: " << cipher << "\n";
+
+    return 0;
+    
+    
+    // Enter text (no spaces): YashKumar
+    // Enter number of keys: 3
+    // Enter key (e.g. 3 1 2): 3 1 2
+    // Cipher Text: aKasurYhm
+}

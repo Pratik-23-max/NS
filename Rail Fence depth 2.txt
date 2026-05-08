@@ -1,0 +1,57 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Encryption (Depth = 2)
+string encrypt(string text) {
+    string row1 = "", row2 = "";
+
+    for (int i = 0; i < text.length(); i++) {
+        if (i % 2 == 0)
+            row1 += text[i];
+        else
+            row2 += text[i];
+    }
+
+    return row1 + row2;
+}
+
+// Decryption (Depth = 2)
+string decrypt(string cipher) {
+    int half = (cipher.length() + 1) / 2;
+    string row1 = cipher.substr(0, half);
+    string row2 = cipher.substr(half);
+
+    string result = "";
+    int i = 0, j = 0;
+
+    for (int k = 0; k < cipher.length(); k++) {
+        if (k % 2 == 0)
+            result += row1[i++];
+        else
+            result += row2[j++];
+    }
+
+    return result;
+}
+
+// Main
+int main() {
+    string text;
+
+    cout << "Enter text: ";
+    cin >> text;
+
+    string cipher = encrypt(text);
+    string plain  = decrypt(cipher);
+
+    cout << "Cipher Text    : " << cipher << "\n";
+    cout << "Decrypted Text : " << plain  << "\n";
+
+    // Enter text: YASH
+    // Cipher Text    : YSAH
+    // Decrypted Text : YASH
+
+
+    return 0;
+}

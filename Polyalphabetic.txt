@@ -1,0 +1,61 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Encryption
+string encrypt(string text, string key) {
+    string result = "";
+    int k = 0;
+    for (char ch : text) {
+        if (isalpha(ch)) {
+            int shift = toupper(key[k % key.length()]) - 'A';
+            char base = isupper(ch) ? 'A' : 'a';
+            result += (char)((ch - base + shift) % 26 + base);
+            k++;
+        } else {
+            result += ch;
+        }
+    }
+    return result;
+}
+
+// Decryption
+string decrypt(string text, string key) {
+    string result = "";
+    int k = 0;
+    for (char ch : text) {
+        if (isalpha(ch)) {
+            int shift = toupper(key[k % key.length()]) - 'A';
+            char base = isupper(ch) ? 'A' : 'a';
+            result += (char)(((ch - base - shift) % 26 + 26) % 26 + base);
+            k++;
+        } else {
+            result += ch;
+        }
+    }
+    return result;
+}
+
+// Main
+int main() {
+    string text, key;
+
+    cout << "Enter text: ";
+    cin >> text;
+
+    cout << "Enter keyword: ";
+    cin >> key;
+
+    string cipher = encrypt(text, key);
+    string plain  = decrypt(cipher, key);
+
+    cout << "Cipher Text    : " << cipher << "\n";
+    cout << "Decrypted Text : " << plain  << "\n";
+
+    // Enter text: Yash
+    // Enter keyword: KEY
+    // Cipher Text    : Ieqr
+    // Decrypted Text : Yash
+
+    return 0;
+}
